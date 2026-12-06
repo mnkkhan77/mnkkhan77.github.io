@@ -17,7 +17,7 @@ function App() {
         darkMode ? "dark" : ""
       }`}
     >
-      <div className="bg-white dark:bg-gray-900 text-gray-900 dark:text-white">
+      <div className="bg-transparent pt-16">
         <Navigation darkMode={darkMode} toggleTheme={toggleTheme} />
         <Hero />
         <About />

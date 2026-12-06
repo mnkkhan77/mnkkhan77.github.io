@@ -1,44 +1,57 @@
 import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { useRevealOnScroll } from "../hooks/useRevealOnScroll";
 
 export default function Contact() {
+  const { ref, visible } = useRevealOnScroll();
+
   return (
-    <section id="contact" className="py-16 px-4 sm:px-6 lg:px-8">
+    <section
+      id="contact"
+      ref={ref}
+      className={`pt-16 pb-14 px-4 sm:px-6 lg:px-8 bg-slate-950 dark:bg-slate-50 reveal ${
+        visible ? "visible" : ""
+      } scroll-mt-24`}
+    >
       <div className="max-w-4xl mx-auto text-center">
-        <h2 className="text-3xl font-bold mb-4">Let's Connect</h2>
-        <p className="flex items-center justify-center gap-2 text-gray-500 dark:text-gray-400 mb-6">
-          <MapPin size={18} />
-          <span>Kolkata, India</span>
-        </p>
-        <p className="text-lg text-gray-600 dark:text-gray-300 mb-12">
-          I'm always open to discussing new opportunities, collaborating on
-          projects, or just having a chat about technology.
-        </p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="section-head reveal visible mb-4">
+          <h2 style={{ scrollMarginTop: 64 }}>Let's Connect</h2>
+          <p className="text-slate-400 dark:text-slate-600">
+            I'm available immediately and targeting Java / Spring Boot and
+            full-stack engineering roles in Kolkata, Bengaluru, Pune, Hyderabad,
+            Noida, or remote.
+          </p>
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal visible">
           <a
             href="mailto:mnkkhan77@gmail.com"
             aria-label="Email Md Nasir Khan"
-            className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow group"
+            className="card p-6 text-center group"
           >
-            <Mail
-              className="text-blue-600 dark:text-blue-400 mx-auto mb-4 group-hover:scale-110 transition-transform"
-              size={32}
-            />
+            <div className="w-12 h-12 rounded-2xl bg-brand-950/60 dark:bg-brand-50/40 flex items-center justify-center mx-auto mb-4 group-hover:bg-brand-400 group-hover:text-slate-950 transition-colors">
+              <Mail
+                className="text-brand-400 dark:text-brand-600 group-hover:text-slate-950"
+                size={24}
+              />
+            </div>
             <h3 className="font-semibold mb-2">Email</h3>
-            <p className="text-sm text-gray-600 dark:text-gray-300 break-all">
+            <p className="text-sm text-slate-400 dark:text-slate-600 break-all">
               mnkkhan77@gmail.com
             </p>
           </a>
           <a
             href="tel:+918210669402"
             aria-label="Call Md Nasir Khan"
-            className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow group"
+            className="card p-6 text-center group"
           >
-            <Phone
-              className="text-blue-600 dark:text-blue-400 mx-auto mb-4 group-hover:scale-110 transition-transform"
-              size={32}
-            />
+            <div className="w-12 h-12 rounded-2xl bg-accent-900/30 dark:bg-accent-100/40 flex items-center justify-center mx-auto mb-4 group-hover:bg-accent-500 group-hover:text-slate-950 transition-colors">
+              <Phone
+                className="text-accent-400 dark:text-accent-500 group-hover:text-slate-950"
+                size={24}
+              />
+            </div>
             <h3 className="font-semibold mb-2">Phone</h3>
-            <p className="text-sm text-gray-600 dark:text-gray-300">
+            <p className="text-sm text-slate-400 dark:text-slate-600">
               +91 82106 69402
             </p>
           </a>
@@ -47,14 +60,16 @@ export default function Contact() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub profile"
-            className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow group"
+            className="card p-6 text-center group"
           >
-            <Github
-              className="text-blue-600 dark:text-blue-400 mx-auto mb-4 group-hover:scale-110 transition-transform"
-              size={32}
-            />
+            <div className="w-12 h-12 rounded-2xl bg-slate-800 dark:bg-slate-100 flex items-center justify-center mx-auto mb-4 group-hover:bg-slate-700 dark:group-hover:bg-slate-800 group-hover:text-slate-950 transition-colors">
+              <Github
+                className="text-slate-400 dark:text-slate-600 group-hover:text-slate-950"
+                size={24}
+              />
+            </div>
             <h3 className="font-semibold mb-2">GitHub</h3>
-            <p className="text-sm text-gray-600 dark:text-gray-300">
+            <p className="text-sm text-slate-400 dark:text-slate-600">
               @mnkkhan77
             </p>
           </a>
@@ -63,16 +78,29 @@ export default function Contact() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn profile"
-            className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow group"
+            className="card p-6 text-center group"
           >
-            <Linkedin
-              className="text-blue-600 dark:text-blue-400 mx-auto mb-4 group-hover:scale-110 transition-transform"
-              size={32}
-            />
+            <div className="w-12 h-12 rounded-2xl bg-brand-950/60 dark:bg-brand-50/40 flex items-center justify-center mx-auto mb-4 group-hover:bg-brand-400 group-hover:text-slate-950 transition-colors">
+              <Linkedin
+                className="text-brand-400 dark:text-brand-600 group-hover:text-slate-950"
+                size={24}
+              />
+            </div>
             <h3 className="font-semibold mb-2">LinkedIn</h3>
-            <p className="text-sm text-gray-600 dark:text-gray-300">
+            <p className="text-sm text-slate-400 dark:text-slate-600">
               in/mnkkhan77
             </p>
+          </a>
+        </div>
+
+        <div className="mt-16 reveal visible">
+          <a
+            href="/Resume_Nasir_Khan_v2.pdf"
+            download="Md_Nasir_Khan_Resume.pdf"
+            className="inline-flex items-center gap-2 btn-primary"
+          >
+            <Mail size={18} />
+            <span>Download Résumé (PDF)</span>
           </a>
         </div>
       </div>

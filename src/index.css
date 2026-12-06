@@ -2,8 +2,115 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
-  /* Offset anchor jumps so the fixed navbar (h-16 = 4rem) doesn't cover headings */
-  scroll-padding-top: 4rem;
+@layer base {
+  :root {
+    --font-inter: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji",
+      "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-pjs: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji",
+      "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --bg: #020617;
+    --fg: #f1f5f9;
+    --muted: #94a3b8;
+    --card: #0f172a;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Offset anchor jumps so the fixed navbar (h-16 = 4rem) doesn't cover headings */
+    scroll-padding-top: 5rem;
+  }
+
+  /* Default = Theme B Dark Cyber */
+  body {
+    @apply bg-slate-950 text-slate-100 antialiased selection:bg-brand-400 selection:text-white;
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  /* Light-theme override when .dark class is present (kept for the toggle) */
+  .dark {
+    @apply bg-white text-slate-900;
+  }
+
+  .dark body {
+    background-color: #ffffff;
+    color: #0f172a;
+  }
+}
+
+@layer components {
+  .section-head {
+    @apply mb-12 text-center;
+  }
+
+  .section-head h2 {
+    @apply block text-3xl md:text-4xl font-display font-bold tracking-tight mb-3;
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .section-head p {
+    @apply text-lg text-slate-400 dark:text-slate-600 max-w-2xl mx-auto leading-relaxed;
+  }
+
+  .card {
+    @apply relative overflow-hidden rounded-2xl border border-slate-800/60 bg-slate-900/60 dark:bg-white/60 shadow-soft dark:shadow-soft-dark transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1 duration-300 backdrop-blur-sm;
+  }
+
+  .dark .card {
+    @apply bg-white dark:bg-white border-slate-200 dark:border-slate-200;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold rounded-xl bg-brand-400 text-slate-950 transition-all duration-300 hover:bg-brand-300 hover:scale-[1.02] hover:shadow-glow active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold rounded-xl border border-slate-700 dark:border-slate-300 text-slate-300 dark:text-slate-700 bg-transparent transition-all duration-300 hover:bg-slate-800 dark:hover:bg-slate-100 hover:scale-[1.02] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-950/60 dark:bg-brand-50/40 text-brand-300 dark:text-brand-600 border border-brand-900/40 dark:border-brand-200/40 transition-colors backdrop-blur-sm;
+  }
+
+  .nav-link {
+    @apply text-sm font-medium text-slate-400 dark:text-slate-600 transition-colors hover:text-brand-300 dark:hover:text-brand-600;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .reveal {
+    opacity: 1;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+  }
+  .reveal.visible {
+    transform: translateY(0);
+  }
+  .gradient-text {
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .glass-panel {
+    @apply bg-slate-900/40 dark:bg-white/30 backdrop-blur-md border border-slate-800/40 dark:border-slate-200/30;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
