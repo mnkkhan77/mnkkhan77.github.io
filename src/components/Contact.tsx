@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { Github, Linkedin, Mail, Phone } from "lucide-react";
 import { useRevealOnScroll } from "../hooks/useRevealOnScroll";
 
 export default function Contact() {
@@ -93,6 +93,74 @@ export default function Contact() {
           </a>
         </div>
 
+        {/* Contact form (Formspree). Recruiter: replace YOUR_FORM_ID with your actual Formspree form endpoint.} */}
+        <form
+          action="https://formspree.io/f/YOUR_FORM_ID"
+          method="POST"
+          className="mt-16 reveal visible max-w-lg mx-auto card p-8 sm:p-12"
+          noValidate
+        >
+          <h3 className="text-xl font-display font-semibold mb-6 text-center text-white dark:text-slate-900">
+            Send a message
+          </h3>
+          <div className="space-y-4">
+            <div>
+              <label
+                htmlFor="name"
+                className="block text-sm font-medium text-slate-400 dark:text-slate-600 mb-1"
+              >
+                Name
+              </label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                required
+                className="w-full px-4 py-2.5 rounded-lg border border-slate-700 dark:border-slate-300 bg-slate-900/60 dark:bg-slate-50/40 text-slate-100 dark:text-slate-900 focus:ring-2 focus:ring-brand-400 outline-none transition-colors"
+                placeholder="Your name"
+              />
+            </div>
+            <div>
+              <label
+                htmlFor="email"
+                className="block text-sm font-medium text-slate-400 dark:text-slate-600 mb-1"
+              >
+                Email
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                className="w-full px-4 py-2.5 rounded-lg border border-slate-700 dark:border-slate-300 bg-slate-900/60 dark:bg-slate-50/40 text-slate-100 dark:text-slate-900 focus:ring-2 focus:ring-brand-400 outline-none transition-colors"
+                placeholder="you@example.com"
+              />
+            </div>
+            <div>
+              <label
+                htmlFor="message"
+                className="block text-sm font-medium text-slate-400 dark:text-slate-600 mb-1"
+              >
+                Message
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows={5}
+                required
+                className="w-full px-4 py-2.5 rounded-lg border border-slate-700 dark:border-slate-300 bg-slate-900/60 dark:bg-slate-50/40 text-slate-100 dark:text-slate-900 focus:ring-2 focus:ring-brand-400 outline-none transition-colors"
+                placeholder="How can I help you?"
+              />
+            </div>
+            <button
+              type="submit"
+              className="w-full sm:w-auto btn-primary px-8 py-2.5 text-sm font-semibold"
+            >
+              Send Message
+            </button>
+          </div>
+        </form>
+
         <div className="mt-16 reveal visible">
           <a
             href="/Resume_Nasir_Khan_v2.pdf"
@@ -103,6 +171,7 @@ export default function Contact() {
             <span>Download Résumé (PDF)</span>
           </a>
         </div>
+
       </div>
     </section>
   );

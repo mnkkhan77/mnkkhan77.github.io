@@ -1,4 +1,4 @@
-import { ExternalLink, Github, Play, Code2 } from "lucide-react";
+import { Github, Play, Code2 } from "lucide-react";
 import { useRevealOnScroll } from "../hooks/useRevealOnScroll";
 
 interface Project {
@@ -132,7 +132,7 @@ export default function Projects() {
                   {project.description}
                 </p>
                 <div className="flex flex-wrap gap-2 mb-6">
-                  {project.technologies.map((tech, techIndex) => (
+                  {project.technologies.map((tech) => (
                     <span
                       key={tech}
                       className="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-800 dark:bg-slate-100 text-slate-400 dark:text-slate-600 border border-slate-700/50 dark:border-slate-200/50"

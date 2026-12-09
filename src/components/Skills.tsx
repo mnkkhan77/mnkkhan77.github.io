@@ -1,4 +1,4 @@
-import { Code, Brain, Cloud, Server, Wrench, Zap } from "lucide-react";
+import { Code, Brain, Cloud, Server, Zap } from "lucide-react";
 import { useRevealOnScroll } from "../hooks/useRevealOnScroll";
 
 interface SkillGroup {

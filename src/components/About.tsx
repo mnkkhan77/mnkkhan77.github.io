@@ -32,14 +32,13 @@ const workingItems = [
 ];
 
 export default function About() {
-  const aboutRef = { ref: null as React.RefObject<HTMLDivElement>, visible: true };
-  const { ref: strengthsRef, visible: strengthsVisible } = useRevealOnScroll();
-  const { ref: workingRef, visible: workingVisible } = useRevealOnScroll();
+  const { ref: strengthsRef } = useRevealOnScroll();
+  const { ref: workingRef } = useRevealOnScroll();
 
   return (
     <section
       id="about"
-      className="pt-16 pb-14 px-4 sm:px-6 lg:px-8 bg-slate-950 dark:bg-slate-50 scroll-mt-24"
+      className="pt-12 pb-14 px-4 sm:px-6 lg:px-8 bg-slate-950 dark:bg-slate-50 scroll-mt-24"
     >
       <div className="max-w-6xl mx-auto">
         <div className="section-head reveal">
@@ -58,13 +57,14 @@ export default function About() {
               My Journey
             </h3>
             <p className="text-slate-400 dark:text-slate-600 mb-6 leading-relaxed">
-              I started at <strong>Cognizant Technology Solutions</strong>,
-              building enterprise-scale Java Spring Boot APIs on AWS. I then
-              freelanced for local clients before joining{" "}
-              <strong>Growth Loops Technology</strong> as a Full Stack
-              Engineer, where I owned the backend ecosystem of a multi-role
-              industrial service-management platform used by 100–500
-              technicians.
+              I started at <strong>Cognizant Technology Solutions</strong>
+              (Dec 2021 – Apr 2024), building enterprise-scale Java Spring Boot
+              APIs on AWS. After a career break for upskilling — the AccioJob
+              Full Stack Java + Spring Boot program (May 2024 – Aug 2025) — I
+              joined <strong>Growth Loops Technology</strong> (28 Sep 2025 –
+              13 Nov 2026) as a Full Stack Engineer, where I owned the backend
+              ecosystem of a multi-role industrial service-management platform
+              used by 100–500 technicians.
             </p>
             <p className="text-slate-400 dark:text-slate-600 mb-6 leading-relaxed">
               Today I deliver AI-integrated backend systems using NestJS,
@@ -126,7 +126,7 @@ export default function About() {
                   <h4 className="font-semibold">{group.title}</h4>
                 </div>
                 <div className="space-y-2">
-                  {group.items.map((item, ii) => (
+                  {group.items.map((item) => (
                     <span
                       key={item}
                       className="block text-sm text-slate-400 dark:text-slate-600 px-3 py-1.5 rounded-lg hover:bg-slate-800 dark:hover:bg-slate-100 transition-colors"

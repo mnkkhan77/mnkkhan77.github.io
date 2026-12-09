@@ -1,5 +1,5 @@
 import { Menu, Moon, Sun, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRevealOnScroll } from "../hooks/useRevealOnScroll";
 
 interface NavigationProps {
@@ -21,6 +21,30 @@ export default function Navigation({ darkMode, toggleTheme }: NavigationProps) {
 
   const isScrolled = visible;
 
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
+  const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
+
+  // Close the mobile menu on Escape
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && menuOpen) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
+
+  // Focus management: move focus to the first menu link when the mobile menu
+  // opens, and return focus to the menu toggle when it closes.
+  useEffect(() => {
+    if (menuOpen) {
+      firstMenuLinkRef.current?.focus({ preventScroll: true });
+    } else {
+      menuToggleRef.current?.focus({ preventScroll: true });
+    }
+  }, [menuOpen]);
+
   return (
     <nav
       ref={ref}
@@ -31,6 +55,10 @@ export default function Navigation({ darkMode, toggleTheme }: NavigationProps) {
       }`}
       aria-label="Main navigation"
     >
+      {/* Skip to content link for keyboard / screen-reader users */}
+      <a href="#contact" className="sr-only">
+        Skip to content
+      </a>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div
@@ -74,9 +102,11 @@ export default function Navigation({ darkMode, toggleTheme }: NavigationProps) {
               {darkMode ? <Sun size={18} /> : <Moon size={18} />}
             </button>
             <button
+              ref={menuToggleRef}
               onClick={() => setMenuOpen((open) => !open)}
               aria-label="Toggle navigation menu"
               aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
               className="p-2.5 rounded-xl bg-slate-800 dark:bg-slate-100 hover:bg-slate-700 dark:hover:bg-slate-200 transition-colors border border-slate-700/40 dark:border-slate-200"
             >
               {menuOpen ? <X size={18} /> : <Menu size={18} />}
@@ -88,14 +118,16 @@ export default function Navigation({ darkMode, toggleTheme }: NavigationProps) {
       {/* Mobile menu */}
       {menuOpen && (
         <div
+          id="mobile-menu"
           className="md:hidden border-t border-slate-800/60 dark:border-slate-200/40 bg-slate-950/90 dark:bg-white/90 backdrop-blur-xl"
         >
           <div className="px-4 py-4 space-y-1">
-            {links.map((link) => (
+            {links.map((link, index) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
+                ref={index === 0 ? firstMenuLinkRef : undefined}
                 className="block px-4 py-3 rounded-xl hover:bg-slate-800 dark:hover:bg-slate-50 hover:text-brand-300 dark:hover:text-brand-600 transition-colors font-medium"
               >
                 {link.label}
